@@ -24,7 +24,7 @@ const App = () => {
   return (
   <>
     {!user ? <Login handleLogin={handleLogin} /> : ""}
-    {/* {user === 'admin' ? <AdminDashboard /> : (user === 'user' ? <EmployeeDashboard /> : null)} */}
+   {user === 'admin' ? <AdminDashboard /> : (user === 'user' ? <EmployeeDashboard /> : null)}
   </>
   )
 }
