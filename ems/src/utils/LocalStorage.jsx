@@ -1,7 +1,7 @@
 export const employees = [
   {
     id: 1,
-    firstName: "Arif",
+    firstName: "Arun",
     email: "employee1@example.com",
     password: "123",
     taskCounts: {
@@ -35,7 +35,7 @@ export const employees = [
   },
   {
     id: 2,
-    firstName: "Rahim",
+    firstName: "Raju",
     email: "employee2@example.com",
     password: "123",
     taskCounts: {
@@ -59,7 +59,7 @@ export const employees = [
   },
   {
     id: 3,
-    firstName: "Karim",
+    firstName: "Kakuli",
     email: "employee3@example.com",
     password: "123",
     taskCounts: {
@@ -93,7 +93,7 @@ export const employees = [
   },
   {
     id: 4,
-    firstName: "Jamal",
+    firstName: "Rahul",
     email: "employee4@example.com",
     password: "123",
     taskCounts: {
@@ -174,3 +174,4 @@ export const getLocalStorage = () => {
    return {employees, admin}
   
 };
+

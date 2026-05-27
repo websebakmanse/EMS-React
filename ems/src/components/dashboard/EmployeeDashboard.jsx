@@ -10,8 +10,8 @@ const EmployeeDashboard = ({handleLogOut, data}) => {
         <Header handleLogOut={handleLogOut} data={data} />
       </div>
       <div className="p-4 sm:p-10">
-        <TaskListnumber />
-        <TaskList />
+        <TaskListnumber data={data}/>
+        <TaskList data={data}/>
       </div>
     </div>
   )

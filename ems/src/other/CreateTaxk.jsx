@@ -1,9 +1,26 @@
-import React from 'react'
+import React,{useState} from 'react'
 
 const CreateTaxk = () => {
-  return (
+
+  const [taskTitle, setTaskTitle] = useState("")
+  const [taskDescription, setTaskDescription] = useState("")
+  const [taskDate, setTaskDate] = useState("")
+  const [assignTo, setAssignTo] = useState("")
+  const [category, setCategory] = useState("")
+
+  const handleSubmit = (e) =>{
+    e.preventDefault()
+    console.log("Form submitted")
+    console.log(taskTitle, taskDescription, taskDate, assignTo, category)
+     setTaskTitle("")
+     setTaskDescription("")
+     setTaskDate("")
+     setAssignTo("")
+     setCategory("")
+  }
+    return (
         <div className="mt-6 sm:mt-10">
-          <form className="bg-white p-6 sm:p-10 rounded-2xl shadow-xl flex flex-col md:flex-row gap-8 transition-shadow hover:shadow-2xl duration-300 border-t-4 border-blue-500">
+          <form onSubmit={handleSubmit} className="bg-white p-6 sm:p-10 rounded-2xl shadow-xl flex flex-col md:flex-row gap-8 transition-shadow hover:shadow-2xl duration-300 border-t-4 border-blue-500">
             
             {/* Left Column */}
             <div className="flex-1 space-y-5">
@@ -13,6 +30,8 @@ const CreateTaxk = () => {
                   type="text"
                   placeholder="Enter task title"
                   className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white hover:bg-blue-50 hover:border-blue-300 transition-all duration-300"
+                  value={taskTitle}
+                  onChange={(e) => setTaskTitle(e.target.value)}
                   required
                 />
               </div>
@@ -21,6 +40,8 @@ const CreateTaxk = () => {
                 <input
                   type="date"
                   className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white hover:bg-blue-50 hover:border-blue-300 transition-all duration-300 text-gray-600"
+                  value={taskDate}
+                  onChange={(e) => setTaskDate(e.target.value)}
                   required
                 />
               </div>
@@ -30,6 +51,8 @@ const CreateTaxk = () => {
                   type="text" 
                   placeholder="Employee Name" 
                   className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white hover:bg-blue-50 hover:border-blue-300 transition-all duration-300" 
+                  value={assignTo}
+                  onChange={(e) => setAssignTo(e.target.value)}
                   required
                 />
               </div>
@@ -39,6 +62,8 @@ const CreateTaxk = () => {
                   type="text" 
                   placeholder="Design, Dev, etc." 
                   className="w-full p-3 rounded-lg bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white hover:bg-blue-50 hover:border-blue-300 transition-all duration-300" 
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
                   required
                 />
               </div>
@@ -51,6 +76,8 @@ const CreateTaxk = () => {
                 <textarea
                   placeholder="Detailed description of the task..."
                   className="w-full flex-1 min-h-[150px] p-3 rounded-lg bg-gray-50 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white hover:bg-blue-50 hover:border-blue-300 transition-all duration-300 resize-none"
+                  value={taskDescription}
+                  onChange={(e) => setTaskDescription(e.target.value)}
                   required
                 ></textarea>
               </div>

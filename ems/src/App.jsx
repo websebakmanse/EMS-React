@@ -12,6 +12,10 @@ const App = () => {
   const authData = useContext(AuthContext);
 
   useEffect(() => {
+    if (!localStorage.getItem("employees") || !localStorage.getItem("admin")) {
+      setLocalStorage();
+    }
+
     const loggedinUser = localStorage.getItem("loggedInUser");
     if (loggedinUser) {
       const userData = JSON.parse(loggedinUser);
@@ -23,11 +27,19 @@ const App = () => {
   }, []);
 
   const handleLogin = (email, password) => {
+    // ডেটা না থাকলে রিস্টোর করে পেজ রিলোড করবে
+    if (!authData || !authData.employees || !authData.admin) {
+      setLocalStorage();
+      alert("Database was empty and has been initialized! Please click login again.");
+      window.location.reload();
+      return;
+    }
+
     if (authData) {
-      const admin = authData.admin.find(
+      const admin = authData.admin?.find(
         (e) => e.email === email && e.password === password,
       );
-      const employee = authData.employees.find(
+      const employee = authData.employees?.find(
         (emp) => emp.email === email && emp.password === password,
       );
 
