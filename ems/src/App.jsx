@@ -1,52 +1,73 @@
-import React, { useEffect, useState } from 'react'
-import Login from './components/auth/Login'
-import EmployeeDashboard from './components/dashboard/EmployeeDashboard'
-import AdminDashboard from './components/dashboard/AdminDashboard'
-import {setLocalStorage,getLocalStorage} from './utils/LocalStorage'
-import {AuthContext} from './context/AuthProvider'
-import { useContext } from 'react'
+import React, { useEffect, useState } from "react";
+import Login from "./components/auth/Login";
+import EmployeeDashboard from "./components/dashboard/EmployeeDashboard";
+import AdminDashboard from "./components/dashboard/AdminDashboard";
+import { setLocalStorage, getLocalStorage } from "./utils/LocalStorage";
+import { AuthContext } from "./context/AuthProvider";
+import { useContext } from "react";
 
 const App = () => {
- const[user, setUser] = useState(null)
- const authData = useContext(AuthContext)
+  const [user, setUser] = useState(null);
+  const [loggedInUserData, setLoggedInUserData] = useState(null);
+  const authData = useContext(AuthContext);
 
- useEffect( () => {
-  if(authData){
-    const loggedinUser = localStorage.getItem('loggedInUser')
-
-    if(loggedinUser){
-      setUser(JSON.parse(loggedinUser).role)
+  useEffect(() => {
+    const loggedinUser = localStorage.getItem("loggedInUser");
+    if (loggedinUser) {
+      const userData = JSON.parse(loggedinUser);
+      setUser({ role: userData.role });
+      if (userData.data) {
+        setLoggedInUserData(userData.data);
+      }
     }
-   
+  }, []);
+
+  const handleLogin = (email, password) => {
+    if (authData) {
+      const admin = authData.admin.find(
+        (e) => e.email === email && e.password === password,
+      );
+      const employee = authData.employees.find(
+        (emp) => emp.email === email && emp.password === password,
+      );
+
+      if (admin) {
+        setUser({ role: "admin" });
+        localStorage.setItem("loggedInUser", JSON.stringify({ role: "admin" }));
+        console.log("Admin logged in");
+      } else if (employee) {
+        setUser({ role: "employee" });
+        setLoggedInUserData(employee);
+        localStorage.setItem(
+          "loggedInUser",
+          JSON.stringify({ role: "employee", data: employee }),
+        );
+        console.log("Employee logged in");
+      } else {
+        alert("Invalid credentials");
+      }
+    } else {
+      alert("Invalid credentials");
     }
-   
-  
- },[authData])
+  };
 
- const handleLogin = (email, password) => {
-   if(email === "admin@me.com" && password === "123"){
-    setUser('admin')
-    localStorage.setItem('loggedInUser', JSON.stringify({role: 'admin'}))
-    console.log("Admin logged in")
-   }
-   else if(authData && authData.employees.some(emp => emp.email === email && emp.password === password)){
-    setUser('user')
-    localStorage.setItem('loggedInUser', JSON.stringify({role: 'user'}))
-    console.log("Employee logged in")
-   }
-   else{
-    alert("Invalid credentials")
-   }
- }
- 
-
+  const handleLogOut = () => {
+    localStorage.removeItem("loggedInUser");
+    setUser(null);
+    setLoggedInUserData(null);
+    window.location.reload();
+  };
 
   return (
-  <>
-    {!user ? <Login handleLogin={handleLogin} /> : ""}
-   {user === 'admin' ? <AdminDashboard /> : (user === 'user' ? <EmployeeDashboard /> : null)}
-  </>
-  )
-}
+    <>
+      {!user ? <Login handleLogin={handleLogin} /> : ""}
+      {user && user.role === "admin" ? (
+        <AdminDashboard handleLogOut={handleLogOut} />
+      ) : user && user.role === "employee" ? (
+        <EmployeeDashboard handleLogOut={handleLogOut} data ={loggedInUserData} />
+      ) : null}
+    </>
+  );
+};
 
-export default App
+export default App;
